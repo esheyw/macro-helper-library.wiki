@@ -15,7 +15,7 @@ export const MODULE = () => game.modules.get(MODULE_ID);
 export const SM = () => MODULE().settingsManager;
 export const MHL = () => game.modules.get("macro-helper-library").api;
 
-//delay _registering_ settings
+//delay _registering_ settings til translations are initialized to allow for localized errors
 Hooks.once("i18nInit", () => {
   const MHLSettingsManager = MHL().util.MHLSettingsManager;
   const smOptions = {
